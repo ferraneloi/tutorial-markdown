@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Estadístiques" activePage="stats">
+  <div class="page-content">
+    <div style="margin-bottom:2rem;">
+      <h1 style="font-size:2rem;font-weight:800;margin-bottom:0.5rem;" id="stats-title">El teu progrés</h1>
+      <p style="color:var(--text-secondary);" id="stats-subtitle">Segueix el teu aprenentatge i guanya medalles.</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" style="margin-bottom:2.5rem;">
+      <div class="stat-card">
+        <span class="stat-value" id="val-points">0</span>
+        <span class="stat-label" id="lbl-points">Punts totals</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="val-streak">0</span>
+        <span class="stat-label" id="lbl-streak">Dies de ratxa</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="val-exercises">0</span>
+        <span class="stat-label" id="lbl-exercises">Exercicis fets</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="val-accuracy">0%</span>
+        <span class="stat-label" id="lbl-accuracy">Precisió</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;" id="badges-title">Medalles</h2>
+      <p style="color:var(--text-secondary);" id="badges-subtitle">Completa reptes per desbloquejar totes les medalles.</p>
+    </div>
+
+    <div class="badges-grid" id="badges-container">
+      <!-- Badges injected by JS -->
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getProgress } from '../utils/progress';
+  import { getLang } from '../utils/i18n';
+
+  const lang = getLang();
+  const progress = getProgress();
+
+  const tx = {
+    ca: {
+      title: 'El teu progrés',
+      subtitle: 'Segueix el teu aprenentatge i guanya medalles.',
+      points: 'Punts totals',
+      streak: 'Ratxa d’encerts',
+      exercises: 'Exercicis fets',
+      accuracy: 'Precisió',
+      badgesTitle: 'Medalles',
+      badgesSubtitle: 'Completa reptes per desbloquejar totes les medalles.',
+      badgeList: [
+        { id: 'first_blood', icon: '🩸', name: 'Primera sang', desc: 'Completa el teu primer exercici.' },
+        { id: 'apprentice', icon: '📚', name: 'Aprenent', desc: 'Aconsegueix 500 punts.' },
+        { id: 'master', icon: '🧙‍♂️', name: 'Mestre', desc: 'Aconsegueix 2000 punts.' },
+        { id: 'streak_3', icon: '🔥', name: 'En ratxa', desc: 'Encerta 3 exercicis seguits.' },
+        { id: 'streak_7', icon: '☄️', name: 'Imparable', desc: 'Encerta 7 exercicis seguits.' },
+        { id: 'perfect', icon: '🎯', name: 'Tirador', desc: 'Completa 10 exercicis sense usar pistes.' },
+        { id: 'ch1_complete', icon: '👶', name: 'Els inicis', desc: 'Completa el Capítol 1.' },
+        { id: 'gfm', icon: '🛠️', name: 'Enginyer GFM', desc: 'Completa el Capítol 11 (GitHub Flavored Markdown).' },
+      ]
+    },
+    es: {
+      title: 'Tu progreso',
+      subtitle: 'Sigue tu aprendizaje y gana medallas.',
+      points: 'Puntos totales',
+      streak: 'Racha de aciertos',
+      exercises: 'Ejercicios hechos',
+      accuracy: 'Precisión',
+      badgesTitle: 'Medallas',
+      badgesSubtitle: 'Completa retos para desbloquear todas las medallas.',
+      badgeList: [
+        { id: 'first_blood', icon: '🩸', name: 'Primera sangre', desc: 'Completa tu primer ejercicio.' },
+        { id: 'apprentice', icon: '📚', name: 'Aprendiz', desc: 'Consigue 500 puntos.' },
+        { id: 'master', icon: '🧙‍♂️', name: 'Maestro', desc: 'Consigue 2000 puntos.' },
+        { id: 'streak_3', icon: '🔥', name: 'En racha', desc: 'Acierta 3 ejercicios seguidos.' },
+        { id: 'streak_7', icon: '☄️', name: 'Imparable', desc: 'Acierta 7 ejercicios seguidos.' },
+        { id: 'perfect', icon: '🎯', name: 'Tirador', desc: 'Completa 10 ejercicios sin usar pistas.' },
+        { id: 'ch1_complete', icon: '👶', name: 'Los inicios', desc: 'Completa el Capítulo 1.' },
+        { id: 'gfm', icon: '🛠️', name: 'Ingeniero GFM', desc: 'Completa el Capítulo 11 (GitHub Flavored Markdown).' },
+      ]
+    }
+  };
+
+  const currentTx = tx[lang as 'ca' | 'es'] || tx.es;
+
+  // Apply translations
+  const el = (id: string) => document.getElementById(id);
+  if (el('stats-title')) el('stats-title')!.textContent = currentTx.title;
+  if (el('stats-subtitle')) el('stats-subtitle')!.textContent = currentTx.subtitle;
+  if (el('lbl-points')) el('lbl-points')!.textContent = currentTx.points;
+  if (el('lbl-streak')) el('lbl-streak')!.textContent = currentTx.streak;
+  if (el('lbl-exercises')) el('lbl-exercises')!.textContent = currentTx.exercises;
+  if (el('lbl-accuracy')) el('lbl-accuracy')!.textContent = currentTx.accuracy;
+  if (el('badges-title')) el('badges-title')!.textContent = currentTx.badgesTitle;
+  if (el('badges-subtitle')) el('badges-subtitle')!.textContent = currentTx.badgesSubtitle;
+
+  // Populate values
+  if (el('val-points')) el('val-points')!.textContent = progress.totalPoints.toString();
+  if (el('val-streak')) el('val-streak')!.textContent = progress.streak.toString();
+  
+  let totalEx = 0;
+  let correctEx = 0;
+  // Calculate from exercises
+  for (const chId in progress.chapters) {
+    const ch = progress.chapters[chId];
+    for (const exId in ch.exercises) {
+      totalEx++;
+      if (ch.exercises[exId].completed) correctEx++;
+    }
+  }
+  
+  if (el('val-exercises')) el('val-exercises')!.textContent = correctEx.toString();
+  // Accuracy = correct checks / all checks (not completed / opened exercises)
+  const checks = progress.totalExercises || 0;
+  const acc = checks > 0 ? Math.round(((progress.correctExercises || 0) / checks) * 100) : 0;
+  if (el('val-accuracy')) el('val-accuracy')!.textContent = checks > 0 ? acc + '%' : '-';
+  let noHintEx = 0;
+  for (const chId in progress.chapters) {
+    for (const exId in progress.chapters[chId].exercises) {
+      const e = progress.chapters[chId].exercises[exId];
+      if (e.completed && !e.hintsUsed && !e.solutionViewed) noHintEx++;
+    }
+  }
+
+  // Populate badges
+  const container = el('badges-container');
+  if (container) {
+    let html = '';
+    currentTx.badgeList.forEach(badgeInfo => {
+      const isUnlocked = progress.badges.includes(badgeInfo.id);
+      
+      // Temporary manual logic for some badges if not in state yet
+      let unlocked = isUnlocked;
+      if (badgeInfo.id === 'first_blood' && correctEx >= 1) unlocked = true;
+      if (badgeInfo.id === 'apprentice' && progress.totalPoints >= 500) unlocked = true;
+      if (badgeInfo.id === 'master' && progress.totalPoints >= 2000) unlocked = true;
+      if (badgeInfo.id === 'streak_3' && progress.streak >= 3) unlocked = true;
+      if (badgeInfo.id === 'streak_7' && progress.streak >= 7) unlocked = true;
+      if (badgeInfo.id === 'ch1_complete' && progress.chapters['ch1']?.completed) unlocked = true;
+      if (badgeInfo.id === 'perfect' && noHintEx >= 10) unlocked = true;
+      if (badgeInfo.id === 'gfm' && progress.chapters['ch11']?.completed) unlocked = true;
+
+      html += `
+        <div class="badge-card ${unlocked ? 'unlocked' : 'locked'}">
+          <div class="badge-icon">${badgeInfo.icon}</div>
+          <div class="badge-name">${badgeInfo.name}</div>
+          <div class="badge-desc">${badgeInfo.desc}</div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+</script>

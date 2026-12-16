@@ -1,0 +1,241 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "chapters": "Capítulos",
+    "playground": "Espacio libre",
+    "reference": "Referencia",
+    "stats": "Estadísticas"
+  },
+  "home": {
+    "title": "Aprende Markdown",
+    "subtitle": "Aprende a crear documentos profesionales escribiendo Markdown.",
+    "start": "Comenzar el curso",
+    "features": {
+      "chapters": "12 capítulos",
+      "exercises": "Decenas de ejercicios",
+      "challenges": "Retos interactivos",
+      "editor": "Editor Markdown",
+      "preview": "Previsualización en tiempo real"
+    },
+    "demo": {
+      "title": "Cómo funciona",
+      "write": "Escribes Markdown",
+      "see": "Ves el resultado"
+    },
+    "continue": "Continuar donde lo dejaste",
+    "chapter": "Capítulo"
+  },
+  "chapters": {
+    "title": "Capítulos del curso",
+    "locked": "Bloqueado",
+    "completed": "Completado",
+    "current": "En curso",
+    "exercises": "ejercicios",
+    "start": "Comenzar",
+    "continue": "Continuar",
+    "review": "Repasar"
+  },
+  "exercise": {
+    "check": "Comprobar",
+    "hint": "Pista",
+    "hint_num": "Pista",
+    "solution": "Ver solución",
+    "reset": "Reiniciar",
+    "clear": "Limpiar",
+    "next": "Siguiente ejercicio",
+    "prev": "Ejercicio anterior",
+    "correct": "¡Correcto!",
+    "almost": "¡Casi!",
+    "incorrect": "Incorrecto",
+    "points": "puntos",
+    "hint_warning": "Si usas una pista, ganarás menos puntos.",
+    "solution_warning": "Si ves la solución, obtendrás 0 puntos.",
+    "no_more_hints": "No hay más pistas disponibles.",
+    "solution_title": "Solución",
+    "difficulty": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil",
+      "challenge": "Reto"
+    },
+    "types": {
+      "write": "Escribe",
+      "visual_to_markdown": "Reproduce la pantalla",
+      "markdown_to_visual": "¿Qué resultado aparece?",
+      "fix_errors": "Corrige los errores",
+      "complete": "Completa el código",
+      "challenge": "Reto"
+    },
+    "toolbar": {
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "link": "Enlace",
+      "code": "Código",
+      "heading": "Título",
+      "list": "Lista",
+      "quote": "Cita",
+      "table": "Tabla",
+      "image": "Imagen"
+    },
+    "editor_placeholder": "Escribe Markdown aquí...",
+    "preview_title": "Previsualización",
+    "expected_title": "Resultado esperado",
+    "your_result": "Tu resultado",
+    "comparing": "Comparando resultados...",
+    "level": "Nivel",
+    "of": "de",
+    "exercise_num": "Ejercicio"
+  },
+  "feedback": {
+    "correct_title": "¡Excelente!",
+    "correct_msg": "Has reproducido correctamente el documento.",
+    "almost_title": "¡Casi!",
+    "incorrect_title": "Inténtalo de nuevo",
+    "missing_elements": "Elementos que faltan:",
+    "extra_elements": "Elementos de más:",
+    "wrong_content": "Contenido incorrecto:",
+    "structure_error": "Error de estructura:"
+  },
+  "progress": {
+    "title": "Progreso",
+    "points": "Puntos",
+    "streak": "Racha",
+    "accuracy": "Precisión",
+    "completed": "Completados",
+    "current_chapter": "Capítulo actual"
+  },
+  "badges": {
+    "title": "Medallas",
+    "first_doc": "Primer documento",
+    "heading_master": "Maestro de los títulos",
+    "list_expert": "Experto en listas",
+    "table_lord": "Señor de las tablas",
+    "markdown_ninja": "Ninja del Markdown",
+    "markdown_master": "Maestro Markdown",
+    "first_doc_desc": "Has creado tu primer documento Markdown",
+    "heading_master_desc": "Has superado todos los ejercicios de títulos",
+    "list_expert_desc": "Has dominado las listas",
+    "table_lord_desc": "Has dominado las tablas",
+    "markdown_ninja_desc": "Has completado 8 capítulos",
+    "markdown_master_desc": "Has completado el curso entero"
+  },
+  "playground": {
+    "title": "Espacio libre",
+    "subtitle": "Experimenta con Markdown libremente, sin evaluación.",
+    "editor": "Editor",
+    "preview": "Previsualización",
+    "clear": "Limpiar",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "placeholder": "# ¡Hola mundo!\n\nAquí puedes escribir cualquier cosa en **Markdown**.\n\n- Experimenta\n- Explora\n- Diviértete\n\n> La mejor manera de aprender es practicando."
+  },
+  "reference": {
+    "title": "Referencia rápida",
+    "subtitle": "Todos los elementos Markdown en un solo lugar.",
+    "element": "Elemento",
+    "syntax": "Sintaxis",
+    "result": "Resultado",
+    "example": "Ejemplo",
+    "try_it": "Practica",
+    "dialect_note": "Nota: En este curso usamos CommonMark + GitHub Flavored Markdown (GFM). Cuando un elemento sea exclusivo de GFM, se indicará con la etiqueta GFM."
+  },
+  "stats": {
+    "title": "Tus estadísticas",
+    "exercises_done": "Ejercicios completados",
+    "total_points": "Puntos totales",
+    "accuracy": "Precisión",
+    "best_streak": "Mejor racha",
+    "strong_point": "Tu punto fuerte",
+    "practice_rec": "Te recomendamos practicar",
+    "chapter_progress": "Progreso por capítulo",
+    "reset": "Reiniciar progreso",
+    "reset_confirm": "¿Estás seguro de que quieres reiniciar todo el progreso? Esta acción no se puede deshacer."
+  },
+  "theme": {
+    "dark": "Modo oscuro",
+    "light": "Modo claro"
+  },
+  "language": {
+    "ca": "Catalán",
+    "es": "Castellano"
+  },
+  "common": {
+    "back": "Volver",
+    "next": "Siguiente",
+    "prev": "Anterior",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "yes": "Sí",
+    "no": "No",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "warning": "Aviso",
+    "info": "Información",
+    "gfm_label": "GFM",
+    "standard_label": "Estándar"
+  },
+  "chapters_data": {
+    "ch1": {
+      "title": "Primeros pasos con Markdown",
+      "description": "Descubre qué es Markdown y crea tu primer documento.",
+      "objective": "En este capítulo aprenderás los fundamentos de Markdown: cómo crear párrafos, saltos de línea y títulos de diferentes niveles."
+    },
+    "ch2": {
+      "title": "Énfasis en el texto",
+      "description": "Aprende a destacar texto con negrita, cursiva, tachado y combinaciones.",
+      "objective": "Aprenderás a aplicar formato de carácter: negrita, cursiva, combinación de ambos y otros estilos de énfasis."
+    },
+    "ch3": {
+      "title": "Listas",
+      "description": "Organiza información con listas ordenadas, desordenadas y anidadas.",
+      "objective": "Aprenderás a crear todos los tipos de listas en Markdown y a anidarlas para crear jerarquías."
+    },
+    "ch4": {
+      "title": "Enlaces",
+      "description": "Conecta documentos y páginas web con la sintaxis de enlaces.",
+      "objective": "Aprenderás a crear enlaces a páginas web y a personalizar el texto visible del enlace."
+    },
+    "ch5": {
+      "title": "Imágenes",
+      "description": "Inserta imágenes en tus documentos Markdown.",
+      "objective": "Aprenderás la sintaxis de imágenes, la diferencia con los enlaces y la importancia del texto alternativo."
+    },
+    "ch6": {
+      "title": "Código",
+      "description": "Muestra código inline y bloques de código con resaltado de sintaxis.",
+      "objective": "Aprenderás a insertar código dentro del texto y a crear bloques de código indicando el lenguaje de programación."
+    },
+    "ch7": {
+      "title": "Citas",
+      "description": "Destaca fragmentos importantes con el formato de cita.",
+      "objective": "Aprenderás a crear citas simples y multilínea para destacar contenido importante."
+    },
+    "ch8": {
+      "title": "Líneas horizontales y organización",
+      "description": "Estructura los documentos largos con separadores y secciones.",
+      "objective": "Aprenderás a insertar líneas horizontales y a organizar documentos largos de forma clara y legible."
+    },
+    "ch9": {
+      "title": "Tablas",
+      "description": "Presenta datos tabulares con la sintaxis de tablas GFM.",
+      "objective": "Aprenderás a crear tablas con encabezados, filas, columnas y alineación de contenido (GFM)."
+    },
+    "ch10": {
+      "title": "Combinación de elementos",
+      "description": "Crea documentos complejos combinando todos los elementos aprendidos.",
+      "objective": "Pondremos en práctica todos los elementos aprendidos combinándolos para crear documentos completos y profesionales."
+    },
+    "ch11": {
+      "title": "Markdown avanzado",
+      "description": "HTML en Markdown, listas de tareas, escapado de caracteres y buenas prácticas.",
+      "objective": "Aprenderás características avanzadas: HTML inline, checkboxes (GFM), escapado de caracteres especiales y organización de documentos largos."
+    },
+    "ch12": {
+      "title": "Proyecto final",
+      "description": "Crea un documento completo desde cero combinando todos los conocimientos.",
+      "objective": "Pondrás a prueba todos los conocimientos del curso creando un documento Markdown completo y profesional."
+    }
+  }
+}

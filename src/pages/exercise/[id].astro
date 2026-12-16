@@ -1,0 +1,607 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_EXERCISES, getExercise, getNextExercise, getPrevExercise } from '../../data/exercises';
+import { getChapter } from '../../data/chapters';
+import { renderMarkdownSSR } from '../../utils/markdown';
+
+export function getStaticPaths() {
+  return ALL_EXERCISES.map(ex => ({
+    params: { id: ex.id }
+  }));
+}
+
+const { id } = Astro.params;
+const exercise = getExercise(id!);
+if (!exercise) return Astro.redirect('/chapters');
+
+const chapter = getChapter(exercise.chapterId);
+const prevEx = getPrevExercise(id!);
+const nextEx = getNextExercise(id!);
+
+// Render expected markdown if it exists for visual challenges
+const expectedHtml = exercise.expectedMarkdown ? renderMarkdownSSR(exercise.expectedMarkdown) : '';
+---
+
+<BaseLayout title={exercise.title_ca} activePage="chapters">
+  <div class="page-content" style="max-width: 1400px; padding: 1rem 2rem;">
+    <!-- Header -->
+    <div class="exercise-header">
+      <div>
+        <div class="exercise-meta">
+          <a href={`/chapter/${chapter?.id}`} class="btn btn-ghost btn-sm" id="btn-back">← Tornar</a>
+          <span style="color:var(--text-muted);">|</span>
+          <span style="font-size:0.875rem;font-weight:600;color:var(--text-secondary);" id="ex-chapter-info">
+            Capítol {chapter?.number}
+          </span>
+          <span style="color:var(--text-muted);">|</span>
+          <span class={`badge badge-${exercise.difficulty}`} id="ex-diff">
+            {exercise.difficulty}
+          </span>
+        </div>
+        <h1 class="exercise-title" id="ex-title">{exercise.title_es}</h1>
+      </div>
+
+      <div class="exercise-nav">
+        {prevEx && (
+          <a href={`/exercise/${prevEx.id}`} class="btn btn-secondary btn-sm" id="btn-prev" aria-label="Anterior">
+            ← <span class="hide-mobile">Anterior</span>
+          </a>
+        )}
+        <div class="points-counter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: var(--yellow);"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          <span id="score-display">0</span> <span id="score-label">punts</span>
+        </div>
+        {nextEx && (
+          <a href={`/exercise/${nextEx.id}`} class="btn btn-secondary btn-sm" id="btn-next" aria-label="Següent">
+            <span class="hide-mobile">Següent</span> →
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Instruction -->
+    <div class="exercise-instruction mt-3" id="ex-instruction">
+      {exercise.instruction_es}
+    </div>
+
+    <!-- Tools -->
+    <div class="check-bar mt-3 mb-3">
+      <button class="btn btn-primary btn-lg" id="btn-check">
+        <span id="label-check">Comprovar</span>
+      </button>
+      <button class="btn btn-secondary" id="btn-hint">
+        <span id="label-hint">Pista</span> (<span id="hints-count">0</span>/3)
+      </button>
+      <button class="btn btn-ghost" id="btn-solution" style="display:none;">
+        <span id="label-solution">Veure solució</span>
+      </button>
+      <button class="btn btn-ghost" id="btn-reset" style="margin-left:auto;">
+        <span id="label-reset">Reiniciar</span>
+      </button>
+    </div>
+
+    <!-- Feedback Panel -->
+    <div id="feedback-panel" style="display:none; margin-bottom:1.5rem;">
+      <div id="feedback-content"></div>
+    </div>
+
+    <!-- Hint / Solution panels -->
+    <div id="hint-panel" style="display:none; margin-bottom:1.5rem;" class="hint-box">
+      <div class="hint-label" id="hint-label">Pista</div>
+      <div id="hint-text"></div>
+    </div>
+
+    <div id="solution-panel" style="display:none; margin-bottom:1.5rem;" class="solution-box">
+      <div class="solution-label" id="solution-label">Solució</div>
+      <div class="solution-code" id="solution-text"></div>
+    </div>
+
+    <!-- Editor & Preview Split -->
+    {exercise.type === 'markdown_to_visual' ? (
+      <div class="concept-box" style="margin-top:2rem;">
+        <h3 style="margin-bottom:1rem;" id="label-mc-question">Quin resultat produeix aquest Markdown?</h3>
+        <div class="example-code" style="margin-bottom:1.5rem;font-size:1rem;">
+          {exercise.starterMarkdown}
+        </div>
+        <div class="mc-options" id="mc-options-container">
+          {exercise.options?.map((opt, i) => (
+            <button class="mc-option" data-opt-id={opt.id}>
+              <span class="mc-letter">{['A','B','C','D'][i]}</span>
+              <span class="mc-label" data-opt-idx={i}>{opt.label_es}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="editor-preview-split mt-2">
+        <div class="editor-pane">
+          <div class="pane-header">
+            <span id="label-editor">Editor Markdown</span>
+          </div>
+          <!-- Toolbar -->
+          <div class="editor-toolbar">
+            <button class="toolbar-btn" data-action="bold" title="Negreta">**B**</button>
+            <button class="toolbar-btn" data-action="italic" title="Cursiva">*I*</button>
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn" data-action="h1" title="Títol 1">H1</button>
+            <button class="toolbar-btn" data-action="h2" title="Títol 2">H2</button>
+            <button class="toolbar-btn" data-action="h3" title="Títol 3">H3</button>
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn" data-action="ul" title="Llista">•</button>
+            <button class="toolbar-btn" data-action="ol" title="Llista num">1.</button>
+            <button class="toolbar-btn" data-action="quote" title="Cita">”</button>
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn" data-action="link" title="Enllaç">🔗</button>
+            <button class="toolbar-btn" data-action="image" title="Imatge">🖼️</button>
+            <button class="toolbar-btn" data-action="code" title="Codi">&lt;&gt;</button>
+          </div>
+          <textarea
+            id="md-editor"
+            class="editor-textarea"
+            placeholder="Escriu Markdown aquí..."
+            spellcheck="false"
+          >{exercise.starterMarkdown || ''}</textarea>
+        </div>
+
+        <div class="preview-pane">
+          <div class="pane-header" style="background:var(--bg-preview);">
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <div class="pane-header-dot"></div>
+              <span id="label-preview">Previsualització</span>
+            </div>
+            <div style="display:flex;gap:0.5rem;">
+              <button class="btn btn-ghost btn-sm active" id="tab-preview" style="font-size:0.7rem;padding:0.2rem 0.5rem;">Resultat</button>
+              {(exercise.type === 'visual_to_markdown' || exercise.type === 'challenge') && (
+                <button class="btn btn-ghost btn-sm" id="tab-expected" style="font-size:0.7rem;padding:0.2rem 0.5rem;color:var(--accent);">Objectiu</button>
+              )}
+            </div>
+          </div>
+          <div class="preview-content md-preview" id="md-preview-container">
+          </div>
+          <div class="preview-content md-preview" id="md-expected-container" style="display:none; background:rgba(99,102,241,0.03);">
+            <div set:html={expectedHtml}></div>
+          </div>
+        </div>
+      </div>
+    )}
+
+  </div>
+
+  <style>
+    .hide-mobile { display: inline; }
+    @media (max-width: 600px) {
+      .hide-mobile { display: none; }
+    }
+  </style>
+
+<div id="exercise-data" 
+  data-exercise={JSON.stringify(exercise)} 
+  data-chapter={JSON.stringify(chapter)} 
+  data-expectedhtml={expectedHtml}
+  style="display:none;"
+></div>
+</BaseLayout>
+
+
+<script>
+  import { getProgress, completeExercise, recordAttempt, getExerciseProgress, isChapterAccessible } from '../../utils/progress';
+  import { getLang, t } from '../../utils/i18n';
+  import { renderMarkdown, evaluateMarkdown, evaluateFixErrors } from '../../utils/evaluator_wrapper';
+
+  const dataEl = document.getElementById('exercise-data');
+  const exerciseData = JSON.parse(dataEl.dataset.exercise);
+  const chapterData = JSON.parse(dataEl.dataset.chapter);
+  const expectedHtml = dataEl.dataset.expectedhtml;
+
+  // ── Access guard ──────────────────────────────────────────────────────────
+  // Exercise pages inherit chapter locking. If the chapter is not accessible,
+  // redirect back to the chapters list.
+  (function checkExerciseAccess() {
+    const chId = chapterData?.id;
+    if (!chId) return;
+    try {
+      if (!isChapterAccessible(chId)) {
+        const content = document.querySelector('.page-content') as HTMLElement;
+        if (content) content.style.display = 'none';
+        window.location.replace('/chapters?locked=' + encodeURIComponent(chId));
+      }
+    } catch {
+      // If error, allow access
+    }
+  })();
+  // ──────────────────────────────────────────────────────────────────────────
+
+  const lang = getLang();
+
+  // Define translations locally to avoid complex imports in inline script
+  const i18n = {
+    ca: {
+      back: '← Tornar',
+      chapter: 'Capítol',
+      check: 'Comprovar',
+      hint: 'Pista',
+      solution: 'Veure solució',
+      reset: 'Reiniciar',
+      points: 'punts',
+      editor: 'Editor Markdown',
+      preview: 'Previsualització',
+      expected: 'Objectiu',
+      yourResult: 'Resultat',
+      correct: 'Excel·lent! Has resolt l\'exercici correctament.',
+      almost: 'Quasi! Hi ets molt a prop.',
+      incorrect: 'Torna-ho a intentar. El resultat no coincideix.',
+      missing: 'Falta:',
+      question: 'Quin resultat produeix aquest Markdown?',
+      placeholder: 'Escriu Markdown aquí...',
+      prev: '← Anterior',
+      next: 'Següent →',
+    },
+    es: {
+      back: '← Volver',
+      chapter: 'Capítulo',
+      check: 'Comprobar',
+      hint: 'Pista',
+      solution: 'Ver solución',
+      reset: 'Reiniciar',
+      points: 'puntos',
+      editor: 'Editor Markdown',
+      preview: 'Previsualización',
+      expected: 'Objetivo',
+      yourResult: 'Resultado',
+      correct: '¡Excelente! Has resuelto el ejercicio correctamente.',
+      almost: '¡Casi! Estás muy cerca.',
+      incorrect: 'Inténtalo de nuevo. El resultado no coincide.',
+      missing: 'Falta:',
+      question: '¿Qué resultado produce este Markdown?',
+      placeholder: 'Escribe Markdown aquí...',
+      prev: '← Anterior',
+      next: 'Siguiente →',
+    }
+  };
+
+  const tx = i18n[lang] || i18n.es;
+
+  // Set texts
+  const el = (id) => document.getElementById(id);
+  if (el('btn-back')) el('btn-back').textContent = tx.back;
+  if (el('ex-chapter-info')) el('ex-chapter-info').textContent = `${tx.chapter} ${chapterData.number}`;
+  if (el('ex-title')) el('ex-title').textContent = lang === 'ca' ? exerciseData.title_ca : exerciseData.title_es;
+  if (el('ex-instruction')) el('ex-instruction').innerHTML = (lang === 'ca' ? exerciseData.instruction_ca : exerciseData.instruction_es).replace(/\n/g, '<br/>');
+  if (el('label-check')) el('label-check').textContent = tx.check;
+  if (el('label-hint')) el('label-hint').textContent = tx.hint;
+  if (el('label-solution')) el('label-solution').textContent = tx.solution;
+  if (el('label-reset')) el('label-reset').textContent = tx.reset;
+  if (el('score-label')) el('score-label').textContent = tx.points;
+  if (el('label-editor')) el('label-editor').textContent = tx.editor;
+  if (el('label-preview')) el('label-preview').textContent = tx.preview;
+  if (el('tab-preview')) el('tab-preview').textContent = tx.yourResult;
+  if (el('tab-expected')) el('tab-expected').textContent = tx.expected;
+  if (el('label-mc-question')) el('label-mc-question').textContent = tx.question;
+  if (el('md-editor')) el('md-editor').placeholder = tx.placeholder;
+
+  if (el('btn-prev')) el('btn-prev').innerHTML = `${tx.prev.split(' ')[0]} <span class="hide-mobile">${tx.prev.split(' ')[1]}</span>`;
+  if (el('btn-next')) el('btn-next').innerHTML = `<span class="hide-mobile">${tx.next.split(' ')[0]}</span> ${tx.next.split(' ')[1]}`;
+
+  if (exerciseData.options) {
+    exerciseData.options.forEach((opt, i) => {
+      const label = document.querySelector(`[data-opt-idx="${i}"]`);
+      if (label) label.textContent = lang === 'ca' ? opt.label_ca : opt.label_es;
+    });
+  }
+
+  // State
+  let hintsUsed = 0;
+  let solutionViewed = false;
+  let isCompleted = false;
+  const maxHints = (lang === 'ca' ? exerciseData.hints_ca : exerciseData.hints_es).length || 0;
+
+  // Load progress
+  const exProg = getExerciseProgress(chapterData.id, exerciseData.id);
+  if (exProg.completed) {
+    isCompleted = true;
+    hintsUsed = exProg.hintsUsed;
+    solutionViewed = exProg.solutionViewed;
+    if (el('score-display')) el('score-display').textContent = exProg.score.toString();
+    showCorrect(false);
+  } else {
+    updateScoreDisplay();
+  }
+
+  function updateScoreDisplay() {
+    if (isCompleted) return;
+    let maxScore = exerciseData.points;
+    if (solutionViewed) maxScore = 0;
+    else if (hintsUsed === 1) maxScore = Math.floor(maxScore * 0.8);
+    else if (hintsUsed === 2) maxScore = Math.floor(maxScore * 0.6);
+    else if (hintsUsed >= 3) maxScore = Math.floor(maxScore * 0.4);
+    if (el('score-display')) el('score-display').textContent = maxScore.toString();
+  }
+
+  if (el('hints-count')) {
+    el('hints-count').textContent = hintsUsed.toString();
+    const parent = el('hints-count').parentElement;
+    if (parent) parent.innerHTML = parent.innerHTML.replace('/3', `/${maxHints}`);
+  }
+
+  // The expected result follows the selected language: in Catalan the
+  // Catalan solution is the target (it used to be compared with the Spanish one,
+  // so a correct Catalan answer was marked as wrong).
+  function getExpectedMarkdown(): string {
+    const solutionMd = lang === 'ca' ? (exerciseData.solution_ca || exerciseData.solution) : exerciseData.solution;
+    if (lang === 'ca' && exerciseData.solution_ca) return exerciseData.solution_ca;
+    return exerciseData.expectedMarkdown || solutionMd;
+  }
+  if (exerciseData.expectedMarkdown) {
+    const expBox = document.querySelector('#md-expected-container > div');
+    if (expBox) expBox.innerHTML = renderMarkdown(getExpectedMarkdown());
+  }
+
+  // Multiple-choice exercises are answered by clicking an option
+  if (exerciseData.type === 'markdown_to_visual') {
+    const chk = el('btn-check');
+    if (chk) chk.style.display = 'none';
+  }
+
+  // Difficulty label
+  const diffLabels = {
+    ca: { easy: 'Fàcil', medium: 'Mitjà', hard: 'Difícil', challenge: 'Repte' },
+    es: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', challenge: 'Reto' },
+  };
+  if (el('ex-diff')) el('ex-diff').textContent = (diffLabels[lang] || diffLabels.es)[exerciseData.difficulty] || exerciseData.difficulty;
+
+  // Real-time Preview
+  const editor = el('md-editor');
+  const preview = el('md-preview-container');
+
+  function updatePreview() {
+    if (!editor || !preview) return;
+    const html = renderMarkdown(editor.value);
+    preview.innerHTML = html;
+  }
+
+  if (editor) {
+    editor.addEventListener('input', updatePreview);
+    updatePreview();
+  }
+
+  // Tabs
+  const tabPrev = el('tab-preview');
+  const tabExp = el('tab-expected');
+  const contPrev = el('md-preview-container');
+  const contExp = el('md-expected-container');
+
+  if (tabPrev && tabExp) {
+    tabPrev.addEventListener('click', () => {
+      tabPrev.classList.add('active');
+      tabExp.classList.remove('active');
+      if (contPrev) contPrev.style.display = 'block';
+      if (contExp) contExp.style.display = 'none';
+    });
+    tabExp.addEventListener('click', () => {
+      tabExp.classList.add('active');
+      tabPrev.classList.remove('active');
+      if (contExp) contExp.style.display = 'block';
+      if (contPrev) contPrev.style.display = 'none';
+    });
+  }
+
+  // Toolbar
+  document.querySelectorAll('.toolbar-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!editor) return;
+      const action = btn.getAttribute('data-action');
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const text = editor.value;
+      const selected = text.substring(start, end);
+
+      let insert = '';
+      let cursorOffset = 0;
+
+      switch(action) {
+        case 'bold': insert = `**${selected || 'text'}**`; cursorOffset = selected ? insert.length : 2; break;
+        case 'italic': insert = `*${selected || 'text'}*`; cursorOffset = selected ? insert.length : 1; break;
+        case 'h1': insert = `# ${selected || 'Títol'}`; cursorOffset = insert.length; break;
+        case 'h2': insert = `## ${selected || 'Títol'}`; cursorOffset = insert.length; break;
+        case 'h3': insert = `### ${selected || 'Títol'}`; cursorOffset = insert.length; break;
+        case 'ul': insert = `- ${selected || 'Element'}`; cursorOffset = insert.length; break;
+        case 'ol': insert = `1. ${selected || 'Element'}`; cursorOffset = insert.length; break;
+        case 'quote': insert = `> ${selected || 'Cita'}`; cursorOffset = insert.length; break;
+        case 'link': insert = `[${selected || 'text'}](url)`; cursorOffset = selected ? insert.length - 4 : 1; break;
+        case 'image': insert = `![${selected || 'alt'}](url)`; cursorOffset = selected ? insert.length - 4 : 2; break;
+        case 'code': insert = `\`${selected || 'codi'}\``; cursorOffset = selected ? insert.length : 1; break;
+      }
+
+      editor.value = text.substring(0, start) + insert + text.substring(end);
+      editor.focus();
+      editor.setSelectionRange(start + cursorOffset, start + cursorOffset + (selected ? 0 : 4));
+      updatePreview();
+    });
+  });
+
+  // Hints
+  const btnHint = el('btn-hint');
+  const hintPanel = el('hint-panel');
+  const hintText = el('hint-text');
+
+  if (btnHint && maxHints > 0) {
+    btnHint.addEventListener('click', () => {
+      if (hintsUsed < maxHints) {
+        hintsUsed++;
+        updateScoreDisplay();
+        if (el('hints-count')) el('hints-count').textContent = hintsUsed.toString();
+      }
+      
+      const hintsArr = lang === 'ca' ? exerciseData.hints_ca : exerciseData.hints_es;
+      if (hintsArr && hintsArr.length > 0 && hintPanel && hintText) {
+        hintPanel.style.display = 'block';
+        let html = '';
+        for(let i = 0; i < hintsUsed; i++) {
+          html += `<p style="margin-bottom:0.5rem;"><strong>${i+1}.</strong> ${hintsArr[i]}</p>`;
+        }
+        hintText.innerHTML = html;
+      }
+    });
+  } else if (btnHint) {
+    btnHint.style.display = 'none';
+  }
+
+  // Solution (Teacher Mode only)
+  const btnSolution = el('btn-solution');
+  const solutionPanel = el('solution-panel');
+
+  function updateTeacherModeUI() {
+    const isTeacher = localStorage.getItem('markdown_teacher_mode') === 'true';
+    if (btnSolution) {
+      btnSolution.style.display = isTeacher ? 'inline-flex' : 'none';
+    }
+    if (!isTeacher && solutionPanel) {
+      solutionPanel.style.display = 'none';
+    }
+  }
+
+  updateTeacherModeUI();
+  window.addEventListener('teacher-mode-changed', updateTeacherModeUI);
+
+  if (btnSolution) {
+    btnSolution.addEventListener('click', () => {
+      const isTeacher = localStorage.getItem('markdown_teacher_mode') === 'true';
+      if (!isTeacher) return;
+      solutionViewed = true;
+      updateScoreDisplay();
+      const solutionText = lang === 'ca' ? (exerciseData.solution_ca || exerciseData.solution) : exerciseData.solution;
+      const solutionTextEl = el('solution-text');
+      if (solutionTextEl) solutionTextEl.textContent = solutionText;
+      if (solutionPanel) solutionPanel.style.display = 'block';
+      if (editor) {
+        editor.value = lang === 'ca' ? exerciseData.solution_ca : exerciseData.solution;
+        updatePreview();
+      }
+      
+      // Select correct option for MC
+      if (exerciseData.type === 'markdown_to_visual' && exerciseData.correctOption) {
+        document.querySelectorAll('.mc-option').forEach(opt => {
+          if (opt.getAttribute('data-opt-id') === exerciseData.correctOption) {
+            opt.classList.add('correct');
+          }
+        });
+      }
+    });
+  }
+
+  // Reset
+  const btnReset = el('btn-reset');
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      if (editor) {
+        editor.value = exerciseData.starterMarkdown || '';
+        updatePreview();
+      }
+      if (hintPanel) hintPanel.style.display = 'none';
+      if (solutionPanel) solutionPanel.style.display = 'none';
+      const fp = el('feedback-panel');
+      if (fp) fp.style.display = 'none';
+      
+      document.querySelectorAll('.mc-option').forEach(opt => {
+        opt.classList.remove('selected', 'correct', 'wrong');
+      });
+    });
+  }
+
+  // Multiple Choice Logic
+  document.querySelectorAll('.mc-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (isCompleted) return;
+      
+      document.querySelectorAll('.mc-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      
+      const isCorrect = opt.getAttribute('data-opt-id') === exerciseData.correctOption;
+      recordAttempt(chapterData.id, exerciseData.id, isCorrect);
+      
+      if (isCorrect) {
+        opt.classList.add('correct');
+        const score = parseInt(el('score-display')?.textContent || '0');
+        completeExercise(chapterData.id, exerciseData.id, score, hintsUsed, solutionViewed);
+        isCompleted = true;
+        showCorrect();
+      } else {
+        opt.classList.add('wrong');
+        showError(tx.incorrect);
+      }
+    });
+  });
+
+  // Evaluate
+  const btnCheck = el('btn-check');
+  if (btnCheck && exerciseData.type !== 'markdown_to_visual') {
+    btnCheck.addEventListener('click', () => {
+      if (!editor) return;
+      const studentMd = editor.value;
+      const curLang = (lang === 'ca' ? 'ca' : 'es') as 'ca' | 'es';
+      // Some starters (fix_errors) are only written in Spanish: in Catalan both
+      // versions of the solution are accepted and the closest one is reported.
+      const targets = [getExpectedMarkdown()];
+      const esTarget = exerciseData.expectedMarkdown || exerciseData.solution;
+      if (!targets.includes(esTarget)) targets.push(esTarget);
+      let feedback;
+      for (const expectedMd of targets) {
+        const f = exerciseData.type === 'fix_errors'
+          ? evaluateFixErrors(studentMd, expectedMd, curLang)
+          : evaluateMarkdown(studentMd, expectedMd, undefined, curLang);
+        if (!feedback || f.score > feedback.score) feedback = f;
+      }
+      
+      recordAttempt(chapterData.id, exerciseData.id, feedback.result === 'correct');
+
+      const fp = el('feedback-panel');
+      const fc = el('feedback-content');
+      if (!fp || !fc) return;
+      
+      fp.style.display = 'block';
+      fp.className = `feedback-${feedback.result}`;
+      
+      if (feedback.result === 'correct') {
+        const score = parseInt(el('score-display')?.textContent || '0');
+        completeExercise(chapterData.id, exerciseData.id, score, hintsUsed, solutionViewed);
+        isCompleted = true;
+        showCorrect();
+        fc.innerHTML = `<div class="feedback-title">${tx.correct}</div>`;
+      } else if (feedback.result === 'almost') {
+        let html = `<div class="feedback-title">${tx.almost}</div>`;
+        if (feedback.missingElements.length > 0) {
+          html += `<div style="font-size:0.85rem;margin-top:0.5rem;">${tx.missing}</div><ul class="feedback-list">`;
+          feedback.missingElements.forEach(m => html += `<li>${m}</li>`);
+          html += `</ul>`;
+        }
+        fc.innerHTML = html;
+      } else {
+        let html = `<div class="feedback-title">${tx.incorrect}</div>`;
+        if (feedback.missingElements.length > 0) {
+          html += `<div style="font-size:0.85rem;margin-top:0.5rem;">${tx.missing}</div><ul class="feedback-list">`;
+          feedback.missingElements.forEach(m => html += `<li>${m}</li>`);
+          html += `</ul>`;
+        }
+        fc.innerHTML = html;
+      }
+    });
+  }
+
+  function showCorrect(withToast = true) {
+    if (withToast && window.showToast) window.showToast(lang === 'ca' ? 'Exercici completat!' : '¡Ejercicio completado!', 'success');
+    const fp = el('feedback-panel');
+    const fc = el('feedback-content');
+    if (fp && fc) {
+      fp.style.display = 'block';
+      fp.className = 'feedback-correct success-animation';
+      fc.innerHTML = `<div class="feedback-title">${tx.correct}</div>`;
+    }
+    const btnNext = el('btn-next');
+    if (btnNext) btnNext.classList.add('btn-primary', 'success-animation');
+  }
+
+  function showError(msg) {
+    if (window.showToast) window.showToast(msg, 'error');
+  }
+
+</script>

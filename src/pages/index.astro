@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHAPTERS } from '../data/chapters';
+---
+
+<BaseLayout title="Aprèn Markdown" activePage="home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+      <span>Made with Astro and ❤️ by <strong style="color:var(--text-primary);font-weight:600;">Ferran Eloi</strong> · Institut Caparrella</span>
+    </div>
+    <h1 class="hero-title" id="hero-title">Aprèn Markdown</h1>
+    <p class="hero-subtitle" id="hero-subtitle">
+      Aprèn a crear documents professionals escrivint Markdown.
+    </p>
+
+    <div class="hero-actions" id="hero-buttons">
+      <a href="/chapters" class="btn btn-primary btn-xl" id="btn-start">
+        Començar el curs
+      </a>
+      <a href="/playground" class="btn btn-secondary btn-xl" id="btn-playground">
+        Espai lliure
+      </a>
+    </div>
+
+    <!-- Demo split -->
+    <div class="demo-split">
+      <div class="demo-pane">
+        <div class="demo-label" id="demo-label-md">Markdown</div>
+        <div class="demo-code">
+          <span class="kw"># </span><span>Hola món</span><br/><br/>
+          <span>Text </span><span class="sym">**important**</span><span>.</span><br/><br/>
+          <span class="sym">- </span><span class="str">Element 1</span><br/>
+          <span class="sym">- </span><span class="str">Element 2</span><br/><br/>
+          <span class="sym">&gt; </span><span>Una cita inspiradora</span>
+        </div>
+      </div>
+      <div class="demo-pane">
+        <div class="demo-label" id="demo-label-result">Resultat</div>
+        <div class="md-preview">
+          <h1 style="font-size:1.3rem;margin-bottom:0.5rem;">Hola món</h1>
+          <p>Text <strong>important</strong>.</p>
+          <ul style="margin:0.5rem 0;padding-left:1.2rem;">
+            <li>Element 1</li>
+            <li>Element 2</li>
+          </ul>
+          <blockquote style="border-left:3px solid var(--accent);padding:0.4rem 0.75rem;background:rgba(99,102,241,0.05);border-radius:0 4px 4px 0;font-style:italic;color:var(--text-secondary);">Una cita inspiradora</blockquote>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-features" id="hero-features">
+      <div class="hero-feature"><span class="hero-feature-dot"></span><span>12 capítols</span></div>
+      <div class="hero-feature"><span class="hero-feature-dot"></span><span>51 exercicis</span></div>
+      <div class="hero-feature"><span class="hero-feature-dot"></span><span>Retos interactius</span></div>
+      <div class="hero-feature"><span class="hero-feature-dot"></span><span>Editor Markdown</span></div>
+      <div class="hero-feature"><span class="hero-feature-dot"></span><span>Previsualització en temps real</span></div>
+    </div>
+  </div>
+
+  <!-- Continue card (shown if has progress) -->
+  <div class="page-content" style="padding-top:0;">
+    <div id="continue-card" class="card" style="display:none;margin-bottom:1.5rem;background:var(--accent-softer);border-color:var(--accent-border);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-hover);font-weight:700;margin-bottom:0.35rem;" id="continue-label">Continua on ho vas deixar</div>
+          <div style="font-weight:700;font-size:1.1rem;" id="continue-chapter">Capítol 1</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);" id="continue-exercise"></div>
+        </div>
+        <a href="#" class="btn btn-primary" id="continue-btn">Continuar →</a>
+      </div>
+    </div>
+
+    <!-- Chapter overview -->
+    <div style="margin-top:2rem;">
+      <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:1.25rem;" id="overview-title">Contingut del curs</h2>
+      <div class="chapters-grid">
+        {CHAPTERS.map(chapter => (
+          <a
+            href={`/chapter/${chapter.id}`}
+            class="chapter-card"
+            style={`--chapter-color: ${chapter.color}`}
+            data-chapter-id={chapter.id}
+          >
+            <span class="chapter-icon">{chapter.icon}</span>
+            <div class="chapter-number">Capítol {chapter.number}</div>
+            <div class="chapter-title" data-ch-title={chapter.id}>
+              {chapter.id === 'ch1' ? 'Primers passos amb Markdown' :
+               chapter.id === 'ch2' ? 'Èmfasi en el text' :
+               chapter.id === 'ch3' ? 'Llistes' :
+               chapter.id === 'ch4' ? 'Enllaços' :
+               chapter.id === 'ch5' ? 'Imatges' :
+               chapter.id === 'ch6' ? 'Codi' :
+               chapter.id === 'ch7' ? 'Cites' :
+               chapter.id === 'ch8' ? 'Línies horitzontals' :
+               chapter.id === 'ch9' ? 'Taules' :
+               chapter.id === 'ch10' ? 'Combinació d\'elements' :
+               chapter.id === 'ch11' ? 'Markdown avançat' :
+               'Projecte final'}
+            </div>
+            <div class="chapter-footer">
+              <span class="chapter-exercises">{chapter.exerciseCount} exercicis</span>
+              <span class="chapter-status" data-chapter-status={chapter.id}>
+                {chapter.unlockedByDefault ? '→ Disponible' : '🔒'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getProgress, isChapterAccessible } from '../utils/progress';
+  import { getLang, t } from '../utils/i18n';
+  import { CHAPTERS } from '../data/chapters';
+  import { getExercise } from '../data/exercises';
+
+  const lang = getLang();
+
+  // ─── i18n texts ───────────────────────────────────────────────────────────
+  const texts = {
+    ca: {
+      title: 'Aprèn Markdown',
+      subtitle: 'Aprèn a crear documents professionals escrivint Markdown.',
+      start: 'Començar el curs',
+      playground: 'Espai lliure',
+      features: ['12 capítols', '51 exercicis', 'Reptes interactius', 'Editor Markdown', 'Previsualització en temps real'],
+      overview: 'Contingut del curs',
+      continue: 'Continua on ho vas deixar',
+      exercicis: 'exercicis',
+      chapterNames: ['Primers passos amb Markdown','Èmfasi en el text','Llistes','Enllaços','Imatges','Codi','Cites','Línies horitzontals i organització','Taules','Combinació d\'elements','Markdown avançat','Projecte final'],
+      available: '→ Disponible',
+      completed: '✓ Completat',
+      current: '→ En curs',
+    },
+    es: {
+      title: 'Aprende Markdown',
+      subtitle: 'Aprende a crear documentos profesionales escribiendo Markdown.',
+      start: 'Comenzar el curso',
+      playground: 'Espacio libre',
+      features: ['12 capítulos', '51 ejercicios', 'Retos interactivos', 'Editor Markdown', 'Previsualización en tiempo real'],
+      overview: 'Contenido del curso',
+      continue: 'Continúa donde lo dejaste',
+      exercicis: 'ejercicios',
+      chapterNames: ['Primeros pasos con Markdown','Énfasis en el texto','Listas','Enlaces','Imágenes','Código','Citas','Líneas horizontales y organización','Tablas','Combinación de elementos','Markdown avanzado','Proyecto final'],
+      available: '→ Disponible',
+      completed: '✓ Completado',
+      current: '→ En curso',
+    },
+  };
+
+  const tx = texts[lang as 'ca' | 'es'] || texts.es;
+
+  // Apply texts
+  const heroTitle = document.getElementById('hero-title');
+  if (heroTitle) heroTitle.textContent = tx.title;
+
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  if (heroSubtitle) heroSubtitle.textContent = tx.subtitle;
+
+  const btnStart = document.getElementById('btn-start');
+  if (btnStart) btnStart.textContent = tx.start;
+
+  const btnPlayground = document.getElementById('btn-playground');
+  if (btnPlayground) btnPlayground.textContent = tx.playground;
+
+  const overviewTitle = document.getElementById('overview-title');
+  if (overviewTitle) overviewTitle.textContent = tx.overview;
+
+  const continueLabel = document.getElementById('continue-label');
+  if (continueLabel) continueLabel.textContent = tx.continue;
+
+  const demoRes = document.getElementById('demo-label-result');
+  if (demoRes) demoRes.textContent = lang === 'ca' ? 'Resultat' : 'Resultado';
+  document.querySelectorAll('.chapter-number').forEach((el, i) => {
+    el.textContent = `${lang === 'ca' ? 'Capítol' : 'Capítulo'} ${i + 1}`;
+  });
+
+  // Hero features
+  const featureEls = document.querySelectorAll('.hero-feature span:last-child');
+  featureEls.forEach((el, i) => {
+    if (tx.features[i]) el.textContent = tx.features[i];
+  });
+
+  // Chapter names
+  document.querySelectorAll('[data-ch-title]').forEach((el, i) => {
+    if (tx.chapterNames[i]) el.textContent = tx.chapterNames[i];
+  });
+
+  // ─── Progress-based updates ────────────────────────────────────────────────
+  const progress = getProgress();
+
+  // Update chapter statuses
+  CHAPTERS.forEach((chapter, i) => {
+    const statusEl = document.querySelector(`[data-chapter-status="${chapter.id}"]`);
+    const cardEl = document.querySelector(`[data-chapter-id="${chapter.id}"]`);
+    const chProg = progress.chapters[chapter.id];
+
+    if (chProg?.completed) {
+      if (statusEl) statusEl.textContent = tx.completed;
+      cardEl?.classList.add('completed');
+    } else if (isChapterAccessible(chapter.id)) {
+      // Check if it's current
+      if (progress.lastPosition?.chapterId === chapter.id) {
+        if (statusEl) statusEl.textContent = tx.current;
+      } else {
+        if (statusEl) statusEl.textContent = tx.available;
+      }
+    } else {
+      if (statusEl) statusEl.textContent = '🔒';
+      cardEl?.classList.add('locked');
+    }
+
+    // Exercise count in correct lang
+    const exEl = cardEl?.querySelector('.chapter-exercises');
+    if (exEl) exEl.textContent = `${chapter.exerciseCount} ${tx.exercicis}`;
+  });
+
+  // Continue card
+  if (progress.lastPosition) {
+    const continueCard = document.getElementById('continue-card');
+    if (continueCard) continueCard.style.display = 'block';
+
+    const chId = progress.lastPosition.chapterId;
+    const exId = progress.lastPosition.exerciseId;
+    const chIdx = CHAPTERS.findIndex(c => c.id === chId);
+    const chName = tx.chapterNames[chIdx] ?? chId;
+
+    const continueChapter = document.getElementById('continue-chapter');
+    if (continueChapter) continueChapter.textContent = `${lang === 'ca' ? 'Capítol' : 'Capítulo'} ${chIdx + 1}: ${chName}`;
+
+    const continueBtn = document.getElementById('continue-btn');
+    if (continueBtn) {
+      (continueBtn as HTMLAnchorElement).href = `/exercise/${exId}`;
+      continueBtn.textContent = lang === 'ca' ? 'Continuar →' : 'Continuar →';
+    }
+  }
+</script>

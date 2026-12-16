@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Referència" activePage="reference">
+  <div class="page-content">
+    <div style="margin-bottom:2rem;">
+      <h1 style="font-size:2rem;font-weight:800;margin-bottom:0.5rem;" id="ref-title">Guia de referència ràpida</h1>
+      <p style="color:var(--text-secondary);" id="ref-subtitle">La sintaxi Markdown més utilitzada d'un cop d'ull.</p>
+    </div>
+
+    <!-- Filtre (opcional, en futur) -->
+    
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th id="th-element" style="width:25%;">Element</th>
+            <th id="th-syntax" style="width:40%;">Sintaxi Markdown</th>
+            <th id="th-result" style="width:35%;">Resultat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Headings -->
+          <tr>
+            <td id="td-h1">Títol nivell 1</td>
+            <td><span class="ref-syntax"># Títol 1</span></td>
+            <td><h1 style="font-size:1.5rem;margin:0;">Títol 1</h1></td>
+          </tr>
+          <tr>
+            <td id="td-h2">Títol nivell 2</td>
+            <td><span class="ref-syntax">## Títol 2</span></td>
+            <td><h2 style="font-size:1.2rem;margin:0;">Títol 2</h2></td>
+          </tr>
+          <tr>
+            <td id="td-h3">Títol nivell 3</td>
+            <td><span class="ref-syntax">### Títol 3</span></td>
+            <td><h3 style="font-size:1.1rem;margin:0;">Títol 3</h3></td>
+          </tr>
+          
+          <!-- Emphasis -->
+          <tr>
+            <td id="td-bold">Negreta</td>
+            <td><span class="ref-syntax">**text en negreta**</span></td>
+            <td><strong>text en negreta</strong></td>
+          </tr>
+          <tr>
+            <td id="td-italic">Cursiva</td>
+            <td><span class="ref-syntax">*text en cursiva*</span></td>
+            <td><em>text en cursiva</em></td>
+          </tr>
+          <tr>
+            <td id="td-bolditalic">Negreta i cursiva</td>
+            <td><span class="ref-syntax">***negreta i cursiva***</span></td>
+            <td><strong><em>negreta i cursiva</em></strong></td>
+          </tr>
+          <tr>
+            <td id="td-strike">Tatxat</td>
+            <td><span class="ref-syntax">~~text tatxat~~</span></td>
+            <td><del>text tatxat</del></td>
+          </tr>
+
+          <!-- Lists -->
+          <tr>
+            <td id="td-ul">Llista desordenada</td>
+            <td>
+              <div class="ref-syntax" style="white-space:pre-wrap">- Element 1
+- Element 2
+  - Subelement</div>
+            </td>
+            <td>
+              <ul style="margin:0;padding-left:1rem;">
+                <li>Element 1</li>
+                <li>Element 2<ul><li>Subelement</li></ul></li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td id="td-ol">Llista ordenada</td>
+            <td>
+              <div class="ref-syntax" style="white-space:pre-wrap">1. Element 1
+2. Element 2</div>
+            </td>
+            <td>
+              <ol style="margin:0;padding-left:1rem;">
+                <li>Element 1</li>
+                <li>Element 2</li>
+              </ol>
+            </td>
+          </tr>
+
+          <!-- Links & Images -->
+          <tr>
+            <td id="td-link">Enllaç</td>
+            <td><span class="ref-syntax">[Text](https://url.com)</span></td>
+            <td><a href="#" style="text-decoration:underline;">Text</a></td>
+          </tr>
+          <tr>
+            <td id="td-img">Imatge</td>
+            <td><span class="ref-syntax">![Alt text](img.jpg)</span></td>
+            <td><em>(Mostra una imatge)</em></td>
+          </tr>
+
+          <!-- Quotes -->
+          <tr>
+            <td id="td-quote">Cita</td>
+            <td><span class="ref-syntax">&gt; Això és una cita</span></td>
+            <td><blockquote style="border-left:3px solid var(--accent);padding-left:0.5rem;margin:0;color:var(--text-secondary);">Això és una cita</blockquote></td>
+          </tr>
+
+          <!-- Code -->
+          <tr>
+            <td id="td-code">Codi inline</td>
+            <td><span class="ref-syntax">`codi`</span></td>
+            <td><code style="background:var(--bg-tertiary);padding:0.2rem 0.4rem;border-radius:4px;color:var(--cyan);font-family:monospace;">codi</code></td>
+          </tr>
+          <tr>
+            <td id="td-codeblock">Bloc de codi</td>
+            <td>
+              <div class="ref-syntax" style="white-space:pre-wrap">```javascript
+let x = 1;
+```</div>
+            </td>
+            <td>
+              <pre style="background:var(--bg-editor);padding:0.5rem;border-radius:4px;border:1px solid var(--border);margin:0;"><code style="color:var(--text-code);font-family:monospace;font-size:0.8rem;">let x = 1;</code></pre>
+            </td>
+          </tr>
+
+          <!-- Other -->
+          <tr>
+            <td id="td-hr">Línia horitzontal</td>
+            <td><span class="ref-syntax">---</span></td>
+            <td><hr style="border:none;border-top:1px solid var(--border);margin:0;" /></td>
+          </tr>
+          <tr>
+            <td id="td-table">Taula</td>
+            <td>
+              <div class="ref-syntax" style="white-space:pre-wrap">| A | B |
+|---|---|
+| 1 | 2 |</div>
+            </td>
+            <td>
+              <table style="width:100%;border-collapse:collapse;">
+                <tr><th style="border:1px solid var(--border);padding:0.2rem;">A</th><th style="border:1px solid var(--border);padding:0.2rem;">B</th></tr>
+                <tr><td style="border:1px solid var(--border);padding:0.2rem;">1</td><td style="border:1px solid var(--border);padding:0.2rem;">2</td></tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td id="td-task">Llista de tasques</td>
+            <td>
+              <div class="ref-syntax" style="white-space:pre-wrap">- [x] Tasca 1
+- [ ] Tasca 2</div>
+            </td>
+            <td>
+              <ul style="list-style:none;padding:0;margin:0;">
+                <li><input type="checkbox" checked disabled /> Tasca 1</li>
+                <li><input type="checkbox" disabled /> Tasca 2</li>
+              </ul>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getLang } from '../utils/i18n';
+
+  const lang = getLang();
+
+  const tx = {
+    ca: {
+      title: 'Guia de referència ràpida',
+      subtitle: 'La sintaxi Markdown més utilitzada d\'un cop d\'ull.',
+      element: 'Element',
+      syntax: 'Sintaxi Markdown',
+      result: 'Resultat',
+      h1: 'Títol nivell 1',
+      h2: 'Títol nivell 2',
+      h3: 'Títol nivell 3',
+      bold: 'Negreta',
+      italic: 'Cursiva',
+      bolditalic: 'Negreta i cursiva',
+      strike: 'Tatxat',
+      ul: 'Llista desordenada',
+      ol: 'Llista ordenada',
+      link: 'Enllaç',
+      img: 'Imatge',
+      quote: 'Cita',
+      code: 'Codi inline',
+      codeblock: 'Bloc de codi',
+      hr: 'Línia horitzontal',
+      table: 'Taula',
+      task: 'Llista de tasques',
+    },
+    es: {
+      title: 'Guía de referencia rápida',
+      subtitle: 'La sintaxis Markdown más utilizada de un vistazo.',
+      element: 'Elemento',
+      syntax: 'Sintaxis Markdown',
+      result: 'Resultado',
+      h1: 'Título nivel 1',
+      h2: 'Título nivel 2',
+      h3: 'Título nivel 3',
+      bold: 'Negrita',
+      italic: 'Cursiva',
+      bolditalic: 'Negrita y cursiva',
+      strike: 'Tachado',
+      ul: 'Lista desordenada',
+      ol: 'Lista ordenada',
+      link: 'Enlace',
+      img: 'Imagen',
+      quote: 'Cita',
+      code: 'Código inline',
+      codeblock: 'Bloque de código',
+      hr: 'Línea horizontal',
+      table: 'Tabla',
+      task: 'Lista de tareas',
+    }
+  };
+
+  const currentTx = tx[lang as 'ca' | 'es'] || tx.es;
+
+  const el = (id: string) => document.getElementById(id);
+  
+  if (el('ref-title')) el('ref-title')!.textContent = currentTx.title;
+  if (el('ref-subtitle')) el('ref-subtitle')!.textContent = currentTx.subtitle;
+  if (el('th-element')) el('th-element')!.textContent = currentTx.element;
+  if (el('th-syntax')) el('th-syntax')!.textContent = currentTx.syntax;
+  if (el('th-result')) el('th-result')!.textContent = currentTx.result;
+  
+  const map = {
+    'td-h1': 'h1', 'td-h2': 'h2', 'td-h3': 'h3',
+    'td-bold': 'bold', 'td-italic': 'italic', 'td-bolditalic': 'bolditalic',
+    'td-strike': 'strike', 'td-ul': 'ul', 'td-ol': 'ol',
+    'td-link': 'link', 'td-img': 'img', 'td-quote': 'quote',
+    'td-code': 'code', 'td-codeblock': 'codeblock', 'td-hr': 'hr',
+    'td-table': 'table', 'td-task': 'task'
+  };
+
+  for (const [id, key] of Object.entries(map)) {
+    if (el(id)) el(id)!.textContent = currentTx[key as keyof typeof currentTx] as string;
+  }
+</script>

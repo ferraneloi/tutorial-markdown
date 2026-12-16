@@ -1,0 +1,241 @@
+{
+  "nav": {
+    "home": "Inici",
+    "chapters": "Capítols",
+    "playground": "Espai lliure",
+    "reference": "Referència",
+    "stats": "Estadístiques"
+  },
+  "home": {
+    "title": "Aprèn Markdown",
+    "subtitle": "Aprèn a crear documents professionals escrivint Markdown.",
+    "start": "Començar el curs",
+    "features": {
+      "chapters": "12 capítols",
+      "exercises": "Desenes d'exercicis",
+      "challenges": "Reptes interactius",
+      "editor": "Editor Markdown",
+      "preview": "Previsualització en temps real"
+    },
+    "demo": {
+      "title": "Com funciona",
+      "write": "Escrius Markdown",
+      "see": "Veus el resultat"
+    },
+    "continue": "Continuar on ho vas deixar",
+    "chapter": "Capítol"
+  },
+  "chapters": {
+    "title": "Capítols del curs",
+    "locked": "Bloquejat",
+    "completed": "Completat",
+    "current": "En curs",
+    "exercises": "exercicis",
+    "start": "Començar",
+    "continue": "Continuar",
+    "review": "Repassar"
+  },
+  "exercise": {
+    "check": "Comprovar",
+    "hint": "Pista",
+    "hint_num": "Pista",
+    "solution": "Veure solució",
+    "reset": "Reiniciar",
+    "clear": "Netejar",
+    "next": "Següent exercici",
+    "prev": "Exercici anterior",
+    "correct": "Correcte!",
+    "almost": "Gairebé!",
+    "incorrect": "Incorrect",
+    "points": "punts",
+    "hint_warning": "Si uses una pista, guanyaràs menys punts.",
+    "solution_warning": "Si veus la solució, obtindràs 0 punts.",
+    "no_more_hints": "No hi ha més pistes disponibles.",
+    "solution_title": "Solució",
+    "difficulty": {
+      "easy": "Fàcil",
+      "medium": "Mitjà",
+      "hard": "Difícil",
+      "challenge": "Repte"
+    },
+    "types": {
+      "write": "Escriu",
+      "visual_to_markdown": "Reprodueix la pantalla",
+      "markdown_to_visual": "Quin resultat apareix?",
+      "fix_errors": "Corregeix els errors",
+      "complete": "Completa el codi",
+      "challenge": "Repte"
+    },
+    "toolbar": {
+      "bold": "Negreta",
+      "italic": "Cursiva",
+      "link": "Enllaç",
+      "code": "Codi",
+      "heading": "Títol",
+      "list": "Llista",
+      "quote": "Cita",
+      "table": "Taula",
+      "image": "Imatge"
+    },
+    "editor_placeholder": "Escriu Markdown aquí...",
+    "preview_title": "Previsualització",
+    "expected_title": "Resultat esperat",
+    "your_result": "El teu resultat",
+    "comparing": "Comparant resultats...",
+    "level": "Nivell",
+    "of": "de",
+    "exercise_num": "Exercici"
+  },
+  "feedback": {
+    "correct_title": "Excel·lent!",
+    "correct_msg": "Has reproduït correctament el document.",
+    "almost_title": "Quasi!",
+    "incorrect_title": "Torna-ho a intentar",
+    "missing_elements": "Elements que falten:",
+    "extra_elements": "Elements de més:",
+    "wrong_content": "Contingut incorrecte:",
+    "structure_error": "Error d'estructura:"
+  },
+  "progress": {
+    "title": "Progrés",
+    "points": "Punts",
+    "streak": "Ratxa",
+    "accuracy": "Precisió",
+    "completed": "Completats",
+    "current_chapter": "Capítol actual"
+  },
+  "badges": {
+    "title": "Medalles",
+    "first_doc": "Primer document",
+    "heading_master": "Mestre dels títols",
+    "list_expert": "Expert en llistes",
+    "table_lord": "Senyor de les taules",
+    "markdown_ninja": "Ninja del Markdown",
+    "markdown_master": "Mestre Markdown",
+    "first_doc_desc": "Has creat el teu primer document Markdown",
+    "heading_master_desc": "Has superat tots els exercicis de títols",
+    "list_expert_desc": "Has dominat les llistes",
+    "table_lord_desc": "Has dominat les taules",
+    "markdown_ninja_desc": "Has completat 8 capítols",
+    "markdown_master_desc": "Has completat el curs sencer"
+  },
+  "playground": {
+    "title": "Espai lliure",
+    "subtitle": "Experimenta amb Markdown lliurement, sense avaluació.",
+    "editor": "Editor",
+    "preview": "Previsualització",
+    "clear": "Netejar",
+    "copy": "Copiar",
+    "copied": "Copiat!",
+    "placeholder": "# Hola món!\n\nAquí pots escriure qualsevol cosa en **Markdown**.\n\n- Experimenta\n- Explora\n- Diverteix-te\n\n> La millor manera d'aprendre és practicant."
+  },
+  "reference": {
+    "title": "Referència ràpida",
+    "subtitle": "Tots els elements Markdown en un lloc.",
+    "element": "Element",
+    "syntax": "Sintaxi",
+    "result": "Resultat",
+    "example": "Exemple",
+    "try_it": "Practica-ho",
+    "dialect_note": "Nota: En aquest curs usem CommonMark + GitHub Flavored Markdown (GFM). Quan un element sigui exclusiu de GFM, s'indicarà amb la etiqueta GFM."
+  },
+  "stats": {
+    "title": "Les teves estadístiques",
+    "exercises_done": "Exercicis completats",
+    "total_points": "Punts totals",
+    "accuracy": "Precisió",
+    "best_streak": "Millor ratxa",
+    "strong_point": "El teu punt fort",
+    "practice_rec": "Et recomanem practicar",
+    "chapter_progress": "Progrés per capítol",
+    "reset": "Reiniciar progrés",
+    "reset_confirm": "Estàs segur que vols reiniciar tot el progrés? Aquesta acció no es pot desfer."
+  },
+  "theme": {
+    "dark": "Mode fosc",
+    "light": "Mode clar"
+  },
+  "language": {
+    "ca": "Català",
+    "es": "Castellà"
+  },
+  "common": {
+    "back": "Tornar",
+    "next": "Següent",
+    "prev": "Anterior",
+    "close": "Tancar",
+    "save": "Desar",
+    "cancel": "Cancel·lar",
+    "yes": "Sí",
+    "no": "No",
+    "loading": "Carregant...",
+    "error": "Error",
+    "success": "Èxit",
+    "warning": "Avís",
+    "info": "Informació",
+    "gfm_label": "GFM",
+    "standard_label": "Estàndard"
+  },
+  "chapters_data": {
+    "ch1": {
+      "title": "Primers passos amb Markdown",
+      "description": "Descobreix què és Markdown i crea el teu primer document.",
+      "objective": "En aquest capítol aprendràs els fonaments de Markdown: com crear paràgrafs, salts de línia i títols de diferents nivells."
+    },
+    "ch2": {
+      "title": "Èmfasi en el text",
+      "description": "Aprèn a destacar text amb negreta, cursiva, ratllat i combinacions.",
+      "objective": "Aprendràs a aplicar format de caràcter: negreta, cursiva, combinació de tots dos i altres estils d'èmfasi."
+    },
+    "ch3": {
+      "title": "Llistes",
+      "description": "Organitza informació amb llistes ordenades, desordenades i imbricades.",
+      "objective": "Aprendràs a crear tots els tipus de llistes en Markdown i a imbricar-les per crear jerarquies."
+    },
+    "ch4": {
+      "title": "Enllaços",
+      "description": "Connecta documents i pàgines web amb la sintaxi d'enllaços.",
+      "objective": "Aprendràs a crear enllaços a pàgines web i a personalitzar el text visible de l'enllaç."
+    },
+    "ch5": {
+      "title": "Imatges",
+      "description": "Insereix imatges en els teus documents Markdown.",
+      "objective": "Aprendràs la sintaxi d'imatges, la diferència amb els enllaços i la importància del text alternatiu."
+    },
+    "ch6": {
+      "title": "Codi",
+      "description": "Mostra codi inline i blocs de codi amb resaltament de sintaxi.",
+      "objective": "Aprendràs a inserir codi dins del text i a crear blocs de codi indicant el llenguatge de programació."
+    },
+    "ch7": {
+      "title": "Cites",
+      "description": "Destaca fragments importants amb el format de cita.",
+      "objective": "Aprendràs a crear cites simples i multilínia per destacar contingut important."
+    },
+    "ch8": {
+      "title": "Línies horitzontals i organització",
+      "description": "Estructura els documents llargs amb separadors i seccions.",
+      "objective": "Aprendràs a inserir línies horitzontals i a organitzar documents llargs de forma clara i llegible."
+    },
+    "ch9": {
+      "title": "Taules",
+      "description": "Presenta dades tabulars amb la sintaxi de taules GFM.",
+      "objective": "Aprendràs a crear taules amb capçaleres, files, columnes i alineació de contingut (GFM)."
+    },
+    "ch10": {
+      "title": "Combinació d'elements",
+      "description": "Crea documents complexos combinant tots els elements apresos.",
+      "objective": "Posarem en pràctica tots els elements apresos combinant-los per crear documents complets i professionals."
+    },
+    "ch11": {
+      "title": "Markdown avançat",
+      "description": "HTML en Markdown, llistes de tasques, escapament de caràcters i bones pràctiques.",
+      "objective": "Aprendràs característiques avançades: HTML inline, checkboxes (GFM), escapament de caràcters especials i organització de documents llargs."
+    },
+    "ch12": {
+      "title": "Projecte final",
+      "description": "Crea un document complet des de zero combinant tots els coneixements.",
+      "objective": "Posaràs a prova tots els coneixements del curs creant un document Markdown complet i professional."
+    }
+  }
+}

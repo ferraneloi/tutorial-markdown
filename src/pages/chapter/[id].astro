@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CHAPTERS, getChapter } from '../../data/chapters';
+import { getExercisesByChapter } from '../../data/exercises';
+
+export function getStaticPaths() {
+  return CHAPTERS.map(ch => ({ params: { id: ch.id } }));
+}
+
+const { id } = Astro.params;
+const chapter = getChapter(id!);
+const exercises = getExercisesByChapter(id!);
+
+if (!chapter) {
+  return Astro.redirect('/chapters');
+}
+---
+
+<BaseLayout title={`Capítol ${chapter.number}`} activePage="chapters">
+  <div class="page-content">
+    <!-- Back link -->
+    <a href="/chapters" class="btn btn-ghost btn-sm" style="margin-bottom:1.5rem;display:inline-flex;" id="back-btn">
+      ← Tots els capítols
+    </a>
+
+    <!-- Chapter hero -->
+    <div class="chapter-hero" style={`border-color: ${chapter.color}33`}>
+      <div class="chapter-hero-icon" aria-hidden="true">{chapter.icon}</div>
+      <div>
+        <div class="chapter-hero-number" id="ch-num">Capítol {chapter.number}</div>
+        <h1 class="chapter-hero-title" id="ch-title"></h1>
+        <p class="chapter-hero-desc" id="ch-desc"></p>
+      </div>
+    </div>
+
+    <!-- Objective box -->
+    <div class="concept-box" style="margin-bottom:2rem;">
+      <div class="concept-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        <span id="objective-label">Objectiu del capítol</span>
+      </div>
+      <p id="ch-objective" style="color:var(--text-secondary);line-height:1.7;"></p>
+    </div>
+
+    <!-- Exercise list -->
+    <div>
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;" id="exercises-label">Exercicis</h2>
+      <div class="exercises-list">
+        {exercises.map((exercise) => (
+          <a
+            href={`/exercise/${exercise.id}`}
+            class="exercise-row"
+            data-exercise-id={exercise.id}
+            aria-label={`Exercici ${exercise.number}`}
+          >
+            <div class="exercise-row-info">
+              <div class="exercise-row-num" aria-hidden="true">{exercise.number}</div>
+              <div>
+                <div class="exercise-row-title" data-ex-title={exercise.id}>{exercise.title_ca}</div>
+                <div class="exercise-row-type" data-ex-type={exercise.type} data-ex-type-id={exercise.id}>{exercise.type}</div>
+              </div>
+            </div>
+            <div class="exercise-row-actions">
+              <span
+                class={`badge badge-${exercise.difficulty}`}
+                data-diff={exercise.difficulty}
+                data-diff-id={exercise.id}
+                aria-label={`Dificultat: ${exercise.difficulty}`}
+              >
+                {exercise.difficulty}
+              </span>
+              <span class="exercise-status" data-ex-status={exercise.id} aria-label="Estat de l'exercici"></span>
+              <span style="color:var(--text-muted);font-size:1rem;" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<div
+  id="chapter-data"
+  data-chapter-id={chapter.id}
+  data-chapter-number={chapter.number}
+  style="display:none;"
+></div>
+
+<script>
+  import { getProgress, getExerciseProgress, isChapterAccessible } from '../../utils/progress';
+  import { getLang } from '../../utils/i18n';
+  import { getExercisesByChapter } from '../../data/exercises';
+
+  const dataEl = document.getElementById('chapter-data');
+  const chapterId = dataEl?.dataset.chapterId || '';
+  const chapterNumber = Number(dataEl?.dataset.chapterNumber || 1);
+
+  // ── Access guard ──────────────────────────────────────────────────────────
+  // Chapters must be unlocked sequentially.
+  (function checkChapterAccess() {
+    try {
+      if (!isChapterAccessible(chapterId)) {
+        // Hide content immediately to avoid flashing
+        const content = document.querySelector('.page-content') as HTMLElement;
+        if (content) content.style.display = 'none';
+        // Redirect to chapters page with locked warning
+        window.location.replace('/chapters?locked=' + encodeURIComponent(chapterId));
+      }
+    } catch {
+      // If error, allow access
+    }
+  })();
+  // ──────────────────────────────────────────────────────────────────────────
+
+  const lang = getLang() as 'ca' | 'es';
+  const progress = getProgress();
+  const exercises = getExercisesByChapter(chapterId);
+
+  const texts = {
+    ca: {
+      back: '← Tots els capítols',
+      chapter: 'Capítol',
+      objective: 'Objectiu del capítol',
+      exercisesLabel: 'Exercicis',
+      types: {
+        write: 'Escriu',
+        visual_to_markdown: 'Reprodueix la pantalla',
+        markdown_to_visual: 'Quin resultat apareix?',
+        fix_errors: 'Corregeix els errors',
+        complete: 'Completa el codi',
+        challenge: 'Repte',
+      },
+      difficulty: { easy: 'Fàcil', medium: 'Mitjà', hard: 'Difícil', challenge: 'Repte' },
+      completed: '✓',
+      available: '',
+      chapterNames: ['Primers passos amb Markdown','Èmfasi en el text','Llistes','Enllaços','Imatges','Codi','Cites','Línies horitzontals i organització','Taules','Combinació d\'elements','Markdown avançat','Projecte final'],
+      chapterDescs: [
+        'Descobreix què és Markdown i crea el teu primer document.',
+        'Aprèn a destacar text amb negreta, cursiva i tachado.',
+        'Organitza informació amb llistes ordenades i desordenades.',
+        'Connecta documents i pàgines web amb la sintaxi d\'enllaços.',
+        'Insereix imatges en els teus documents Markdown.',
+        'Mostra codi inline i blocs de codi.',
+        'Destaca fragments importants amb el format de cita.',
+        'Estructura documents llargs amb separadors.',
+        'Presenta dades tabulars amb la sintaxi de taules GFM.',
+        'Crea documents complexos combinant tots els elements.',
+        'HTML en Markdown, checkboxes, escapament i bones pràctiques.',
+        'Crea un document complet des de zero.'
+      ],
+      chapterObjectives: [
+        'En aquest capítol aprendràs els fonaments de Markdown: com crear paràgrafs, salts de línia i títols de diferents nivells.',
+        'Aprendràs a aplicar format de caràcter: negreta, cursiva, combinació de tots dos i altres estils d\'èmfasi.',
+        'Aprendràs a crear tots els tipus de llistes en Markdown i a imbricar-les per crear jerarquies.',
+        'Aprendràs a crear enllaços a pàgines web i a personalitzar el text visible de l\'enllaç.',
+        'Aprendràs la sintaxi d\'imatges, la diferència amb els enllaços i la importància del text alternatiu.',
+        'Aprendràs a inserir codi dins del text i a crear blocs de codi indicant el llenguatge de programació.',
+        'Aprendràs a crear cites simples i multilínia per destacar contingut important.',
+        'Aprendràs a inserir línies horitzontals i a organitzar documents llargs de forma clara i llegible.',
+        'Aprendràs a crear taules amb capçaleres, files, columnes i alineació de contingut (GFM).',
+        'Posarem en pràctica tots els elements apresos combinant-los per crear documents complets i professionals.',
+        'Aprendràs característiques avançades: HTML inline, checkboxes (GFM), escapament de caràcters especials i organització de documents llargs.',
+        'Posaràs a prova tots els coneixements del curs creant un document Markdown complet i professional.'
+      ],
+    },
+    es: {
+      back: '← Todos los capítulos',
+      chapter: 'Capítulo',
+      objective: 'Objetivo del capítulo',
+      exercisesLabel: 'Ejercicios',
+      types: {
+        write: 'Escribe',
+        visual_to_markdown: 'Reproduce la pantalla',
+        markdown_to_visual: '¿Qué resultado aparece?',
+        fix_errors: 'Corrige los errores',
+        complete: 'Completa el código',
+        challenge: 'Reto',
+      },
+      difficulty: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', challenge: 'Reto' },
+      completed: '✓',
+      available: '',
+      chapterNames: ['Primeros pasos con Markdown','Énfasis en el texto','Listas','Enlaces','Imágenes','Código','Citas','Líneas horizontales y organización','Tablas','Combinación de elementos','Markdown avanzado','Proyecto final'],
+      chapterDescs: [
+        'Descubre qué es Markdown y crea tu primer documento.',
+        'Aprende a destacar texto con negrita, cursiva y tachado.',
+        'Organiza información con listas ordenadas y desordenadas.',
+        'Conecta documentos y páginas web con la sintaxis de enlaces.',
+        'Inserta imágenes en tus documentos Markdown.',
+        'Muestra código inline y bloques de código.',
+        'Destaca fragmentos importantes con el formato de cita.',
+        'Estructura documentos largos con separadores.',
+        'Presenta datos tabulares con la sintaxis de tablas GFM.',
+        'Crea documentos complejos combinando todos los elementos.',
+        'HTML en Markdown, checkboxes, escape y buenas prácticas.',
+        'Crea un documento completo desde cero.'
+      ],
+      chapterObjectives: [
+        'En este capítulo aprenderás los fundamentos de Markdown: cómo crear párrafos, saltos de línea y títulos de diferentes niveles.',
+        'Aprenderás a aplicar formato de carácter: negrita, cursiva, combinación de ambos y otros estilos de énfasis.',
+        'Aprenderás a crear todos los tipos de listas en Markdown y a anidarlas para crear jerarquías.',
+        'Aprenderás a crear enlaces a páginas web y a personalizar el texto visible del enlace.',
+        'Aprenderás la sintaxis de imágenes, la diferencia con los enlaces y la importancia del texto alternativo.',
+        'Aprenderás a inserir código dentro del texto y a crear bloques de código indicando el lenguaje de programación.',
+        'Aprenderás a crear citas simples y multilínea para destacar contenido importante.',
+        'Aprenderás a insertar líneas horizontales y a organizar documentos largos de forma clara y legible.',
+        'Aprenderás a crear tablas con encabezados, filas, columnas y alineación de contenido (GFM).',
+        'Pondremos en práctica todos los elementos aprendidos combinándolos para crear documentos completos y profesionales.',
+        'Aprenderás características avanzadas: HTML inline, checkboxes (GFM), escapado de caracteres especiales y organización de documentos largos.',
+        'Pondrás a prueba todos los conocimientos del curso creando un documento Markdown completo y profesional.'
+      ],
+    }
+  };
+
+  const tx = texts[lang] || texts.es;
+  const chIdx = chapterNumber - 1;
+
+  // Apply texts
+  const el = (id) => document.getElementById(id);
+  if (el('back-btn')) el('back-btn').textContent = tx.back;
+  if (el('ch-num')) el('ch-num').textContent = `${tx.chapter} ${chapterNumber}`;
+  if (el('ch-title')) el('ch-title').textContent = tx.chapterNames[chIdx] || '';
+  if (el('ch-desc')) el('ch-desc').textContent = tx.chapterDescs[chIdx] || '';
+  if (el('objective-label')) el('objective-label').textContent = tx.objective;
+  if (el('ch-objective')) el('ch-objective').textContent = tx.chapterObjectives[chIdx] || '';
+  if (el('exercises-label')) el('exercises-label').textContent = tx.exercisesLabel;
+
+  // Apply exercise titles and types
+  exercises.forEach(ex => {
+    const titleEl = document.querySelector(`[data-ex-title="${ex.id}"]`);
+    if (titleEl) titleEl.textContent = lang === 'ca' ? ex.title_ca : ex.title_es;
+
+    const typeEl = document.querySelector(`[data-ex-type-id="${ex.id}"]`);
+    if (typeEl) typeEl.textContent = tx.types[ex.type] || ex.type;
+
+    const diffEl = document.querySelector(`[data-diff-id="${ex.id}"]`);
+    if (diffEl) {
+      diffEl.textContent = tx.difficulty[ex.difficulty];
+    }
+  });
+
+  // Status
+  exercises.forEach(ex => {
+    const exProg = getExerciseProgress(chapterId, ex.id);
+    const statusEl = document.querySelector(`[data-ex-status="${ex.id}"]`);
+    const rowEl = document.querySelector(`[data-exercise-id="${ex.id}"]`);
+    if (exProg.completed) {
+      if (statusEl) {
+        statusEl.textContent = '✓';
+        statusEl.style.color = 'var(--green)';
+        statusEl.style.fontWeight = '700';
+      }
+      rowEl?.classList.add('completed');
+    }
+  });
+</script>
